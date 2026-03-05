@@ -1,0 +1,10 @@
+﻿@model List<Samochod>
+
+<h1>Lista samochodów</h1>
+
+<ul>
+    @foreach (var auto in Model)
+    {
+        <li>@auto.Marka @auto.Model (@auto.Rok)</li>
+    }
+</ul>

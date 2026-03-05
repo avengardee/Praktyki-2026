@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+    <html lang="pl">
+        <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Landing Page</title>
+        <link rel="stylesheet" href="css/bootstrap.css">
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 0;
+                background-color: #0b0f1a;
+                color: #e0e6f0;
+            }
+            section {
+                padding: 100px 0;
+            }
+            .baner {
+                background-image: url('https://galeria.bankier.pl/p/3/7/c8554688d8849f-948-568-0-0-1732-1039.jpg');
+                background-size: cover;
+                background-position: center;
+                display: flex;
+                align-items: center;
+                padding: 100px;
+                color: white;
+                text-shadow: 0 0 15px rgba(255,255,255,0.7);
+            }
+            .baner button {
+                margin-right: 10px;
+                margin-top: 20px;
+            }
+            .first {
+                background-color: #111827;
+            }
+            .first .col {
+                background-color: #1f2937;
+                padding: 30px;
+                margin: 15px;
+                border-radius: 15px;
+                transition: 0.3s;
+            }
+            .first .col:hover {
+                transform: translateY(-8px);
+            }
+            .second {
+                background-color: #16213e;
+            }
+            input {
+                background-color: #1f2937;
+                border: 1px solid #334155;
+                color: white;
+                padding: 8px;
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            button {
+                background-color: #1d4ed8;
+                color: white;
+                border: none;
+                padding: 8px 15px;
+            }
+            .success-message {
+                display: none;
+                color: #38bdf8;
+                margin-top: 10px;
+            }
+            .third {
+                background-color: #0f172a;
+                text-align: center;
+            }
+            .footer {
+                background-color: #000814;
+                color: #94a3b8;
+                text-align: center;
+                padding: 15px;
+            }
+        </style>
+    </head>
+    <body>
+    <section id="baner">
+        <div class="baner">
+            <div>
+                <h1>Kosmiczny landing page</h1>
+                <p>Pierwsze zadanie na praktykach</p>
+                <button class="btn btn-outline-light" onclick="scrollToSection('first')">Kolumny</button>
+                <button class="btn btn-outline-light" onclick="scrollToSection('second')">Formularz</button>
+                <button class="btn btn-outline-light" onclick="scrollToSection('third')">Kontakt</button>
+            </div>
+        </div>
+    </section>
+    <section id="first">
+        <div class="first">
+            <div class="container">
+                <h2 class="text-center">Kolumny</h2>
+                <div class="row">
+                    <div class="col">
+                        <h4>Powtórka</h4>
+                        <p>Strona tworzy za powtórzenie wiadomości w zakresie bootstrapa</p>
+                    </div>
+                    <div class="col">
+                        <h4>Zmiany</h4>
+                        <p>Wygląd strony jest zmodyfikowany w porównaniu z pierwowzorem</p>
+                    </div>
+                    <div class="col">
+                        <h4>Nowości</h4>
+                        <p>Do strony zostały dodane nowe wartości</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="second">
+        <div class="second">
+            <div class="container-lg">
+                <h3 class="text-center mb-4">Formularz</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <p>Poniżej zamieszczony jest przykładowy formularz z funkcją wysyłania danych do konsoli</p>
+                    </div>
+                    <div class="col-md-6">
+                        <form onsubmit="handleSubmit(event)">
+                            <input type="text" id="name" placeholder="Imię" required>
+                            <input type="email" id="email" placeholder="Adres e-mail" required>
+                            <button type="submit">Zarejestruj się</button>
+                        </form>
+                        <div class="success-message" id="successMessage">
+                            Sukces!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="third">
+        <div class="third">
+            <h2>Masz pytania? Skontaktuj się z nami.</h2>
+        </div>
+    </section>
+    <footer class="footer">
+        &copy; 2026 Piotr Lewandowski
+    </footer>
+    <script>
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+        function handleSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            console.log(`Imię: ${name}, E-mail: ${email}`);
+            document.getElementById("successMessage").style.display = "block";
+        }
+    </script>
+    <script src="js/bootstrap.js"></script>
+    </body>
+</html>
