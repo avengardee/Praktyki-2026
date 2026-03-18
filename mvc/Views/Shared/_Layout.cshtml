@@ -22,6 +22,15 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Samochody" asp-action="Index">Samochody</a>
                         </li>
+                        @if (User.Identity?.Name == "admin@admin.com")
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" href="/Admin/PanelAdmin">Admin</a>
+                            </li>
+                        }
+                    </ul>
+                    <ul class="navbar-nav ms-auto">
+                        <partial name="_LoginPartial" />
                     </ul>
                 </div>
             </div>

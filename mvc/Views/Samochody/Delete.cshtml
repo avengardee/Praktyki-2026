@@ -1,0 +1,14 @@
+﻿@model mvc.Models.Samochod
+
+<h2 style="text-align:center; color:red;">Usuń samochód</h2>
+
+<div style="display:flex; justify-content:center;">
+    <div style="width:400px; text-align:center;">
+        <p>Czy na pewno chcesz usunąć samochód <strong>@Model.Marka @Model.Model (@Model.Rok)</strong>?</p>
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Usuń</button>
+            <a asp-action="Index" class="btn btn-secondary">Anuluj</a>
+        </form>
+    </div>
+</div>

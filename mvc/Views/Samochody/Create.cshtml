@@ -1,0 +1,22 @@
+﻿@model mvc.Models.Samochod
+
+<h2 style="text-align:center">Dodaj samochód</h2>
+
+@Html.AntiForgeryToken()
+<div style="display:flex; justify-content:center;">
+    <form asp-action="Create" method="post" style="width:400px;">
+        <div class="mb-3">
+            <label class="form-label">Marka</label>
+            <input type="text" name="Marka" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Model</label>
+            <input type="text" name="Model" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Rok</label>
+            <input type="number" name="Rok" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Dodaj samochód</button>
+    </form>
+</div>

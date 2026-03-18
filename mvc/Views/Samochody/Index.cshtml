@@ -1,10 +1,35 @@
 ﻿@model List<Samochod>
 
-<h1>Lista samochodów</h1>
+<h1 style="text-align:center">Lista samochodów</h1>
 
-<ul>
-    @foreach (var auto in Model)
-    {
-        <li>@auto.Marka @auto.Model (@auto.Rok)</li>
-    }
-</ul>
+<div style="display:flex; justify-content:center;">
+    <table border="1" style="width: 50%; text-align: center;">
+        <thead>
+            <tr>
+                <th>Marka</th>
+                <th>Model</th>
+                <th>Rok</th>
+                <th>Akcje</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var auto in Model)
+            {
+                <tr>
+                    <td>@auto.Marka</td>
+                    <td>@auto.Model</td>
+                    <td>@auto.Rok</td>
+                    <td>
+                        <a href="/Samochody/Edit/@auto.Id" style="margin-right:10px;">Edytuj</a>
+                        <a href="/Samochody/Delete/@auto.Id" style="color:red;">Usuń</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<div style="text-align:center;">
+    <a href="/Samochody/Create" class="btn btn-primary">
+        Dodaj samochód
+    </a>
+</div>
